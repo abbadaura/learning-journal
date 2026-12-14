@@ -9,8 +9,8 @@
 | Lesson | Topic | Status | Date |
 |---|---|---|---|
 | 1.1 | Terminal, Homebrew, Git | ✅ Done | 14 Dec 2026 |
-| 1.2 | Node.js, VS Code, first commit | 🔄 In progress | |
-| 1.3 | GitHub and SSH keys | ⬜ Not started | |
+| 1.2 | Node.js, VS Code, first commit | ✅ Done | 14 Dec 2026 |
+| 1.3 | GitHub and SSH keys | ✅ Done | <today's date> |
 | 2 | Project kickoff | ⬜ Not started | |
 
 ---
@@ -138,4 +138,59 @@ network problem and solved it.
 - npm: 11.21.3
 
 ### Questions I still have
--
+
+---
+
+## Lesson 1.3 — GitHub, SSH keys and my first push
+
+### Summary
+I created my GitHub account, set up secure SSH authentication, and pushed
+my learning journal online. It's now backed up and visible on my profile.
+
+### Key concepts
+- **Git vs GitHub:** Git is the version control tool on my Mac. GitHub is
+  a website that hosts Git repositories online.
+- **SSH key pair:** The public key (`.pub`) is a padlock I give to GitHub.
+  The private key stays on my Mac and is never shared.
+- **Remote:** A named link to another copy of my repository. `origin` is
+  my GitHub copy.
+- **Push:** Uploads my local commits to the remote.
+- **Everyday workflow:** edit → `git add` → `git commit` → `git push`.
+
+### Commands I learned
+| Command | What it does |
+|---|---|
+| `ssh-keygen -t ed25519 -C "<email>"` | Creates an SSH key pair |
+| `pbcopy < <file>` | Copies a file's contents to the clipboard |
+| `ssh -T git@github.com` | Tests my SSH connection to GitHub |
+| `git remote add origin <url>` | Links my repo to GitHub |
+| `git remote -v` | Lists my remotes |
+| `git push -u origin main` | First push; sets the default for later |
+| `git push` | Uploads new commits |
+
+### Problem log
+
+**1. Typed a placeholder literally**
+- **What happened:** I ran `git remote set-url origin git@github.com:<your-real-username>/...`
+  and zsh said `no such file or directory: your-real-username`.
+- **Why:** `<something>` in instructions is a placeholder to replace,
+  brackets included. In the shell, `<` means "read input from a file",
+  so zsh tried to open a file with that name.
+- **Lesson learned:** Always replace `<placeholders>` completely before
+  running a command.
+
+**2. "Repository not found" when pushing**
+- **What happened:** `git push` failed with `ERROR: Repository not found`.
+- **Diagnosis:** `ssh -T git@github.com` showed my real username was
+  `dauraabba1-creator`, but my remote pointed to `dauraabba1`. The
+  repository name was also mistyped as `learning-journey`.
+- **Fix:** Corrected the address with `git remote set-url origin <correct-url>`.
+- **Lesson learned:** "Repository not found" usually means a wrong
+  address or the wrong account, not a broken SSH key. A rejected key says
+  `Permission denied (publickey)` instead. Check with `git remote -v`
+  and `ssh -T git@github.com`.
+
+**3. Changed my GitHub username**
+- Changed it from `dauraabba1-creator` to `abbadaura`, which is more
+  professional for my CV and project links. I did it early, before
+  any projects existed, when it costs nothing.
